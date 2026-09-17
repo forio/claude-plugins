@@ -1,0 +1,21 @@
+{
+  "name": "forio",
+  "description": "Claude skills and plugins from Forio for building simulations on the Epicenter platform.",
+  "owner": {
+    "name": "Forio",
+    "url": "https://forio.com"
+  },
+  "plugins": [
+    {
+      "name": "building-on-epicenter",
+      "source": "./plugins/building-on-epicenter",
+      "description": "Playbook for building simulations and serious games on the Forio Epicenter platform, from model to deployed playtest.",
+      "category": "development",
+      "tags": [
+        "epicenter",
+        "simulation",
+        "forio"
+      ]
+    }
+  ]
+}
