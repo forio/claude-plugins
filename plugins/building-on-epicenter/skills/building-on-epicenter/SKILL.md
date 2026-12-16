@@ -25,7 +25,16 @@ Prefer it over reading the files yourself: it is deterministic, it costs a fract
 
 Read source directly when the script surfaces something it can't resolve, or when you need a convention it doesn't cover (`src/query/` for query shape, `src/components/ui/` for how `cva` variants are declared).
 
-If the session has Epicenter API tooling available — an `epicenter-encyclopedia` skill, or MCP tools like `epicenter_overview` / `epicenter_search` / `epicenter_lookup` — prefer it for any question about API shapes, privileges, or behavior. It reflects the live deployment; this skill does not. If that tooling isn't present, don't block on it: fall back to reading `epicenter-libs` types in `node_modules/epicenter-libs/dist/types/adapters/*.d.ts` and the docs at https://docs.forio.com/epicenter.
+**Epicenter API questions go to the Encyclopedia first.** This plugin ships Forio's Epicenter Developer Reference MCP server (`epicenter-developer-reference`, no sign-in), whose tools serve the REST contracts Epicenter publishes on forio.com and the source of `epicenter-libs`. Use them for any question about API shapes, privileges, or behavior — before reading `epicenter-libs` types, and instead of guessing. They reflect the published platform; this skill does not.
+
+- **What does an endpoint accept or return?** `encyclopedia_services` to find the service for the API version, `encyclopedia_operations` to find the exact `METHOD path`, then `encyclopedia_read` on that entry for parameters, request body, responses, and required privileges. For a field defined through a `$ref`, look in the result's `refs` or read that pointer.
+- **What does an `epicenter-libs` call actually send?** `library_grep` to find the adapter method, `library_read` to read its implementation. Pin to the release in the project's `package.json`; if you start from `latest`, use the returned `source.commit` for follow-up reads.
+
+If a list result is incomplete, follow `next` and check `omitted` before concluding something doesn't exist. If an `epicenter-developer-reference` skill is also present, follow it for the details.
+
+The same tools may also be in the session from the Forio Epicenter Developer Reference connector or a separately installed `epicenter-developer-reference` plugin, under a different prefix. Any copy is fine — pick one and don't query the same thing twice.
+
+If the tools aren't in the session at all (for example, this skill was uploaded to claude.ai without the connector), or the server can't be reached, don't block on it: fall back to `epicenter-libs` types in `node_modules/epicenter-libs/dist/types/adapters/*.d.ts` and the docs at https://docs.forio.com/epicenter, and treat what you find there as less certain than a published contract.
 
 ## Working with the person
 

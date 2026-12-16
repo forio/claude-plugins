@@ -127,7 +127,7 @@ The model only really runs on the platform, so you will diagnose it from the out
 
 `runAdapter` calls reject with a `Fault` carrying `status`, `message`, and `information.code`. For a model-side failure, the underlying error — a Python traceback line, an Excel calculation error — comes through in `message`. Surface it instead of swallowing it: log the full `Fault` and, while iterating, show it in the UI rather than a generic "something went wrong."
 
-When you need the person's help, ask for something specific: "trigger the round-advance button and paste whatever appears in the browser console." If the session has Epicenter API tooling (the Encyclopedia), check the real contract there before asking the person to hunt through the UI.
+When you need the person's help, ask for something specific: "trigger the round-advance button and paste whatever appears in the browser console." Check the real contract in the Encyclopedia first (see SKILL.md) before asking the person to hunt through the UI.
 
 ## Persisting variables for facilitator aggregation
 
@@ -144,9 +144,9 @@ The facilitator reads across many runs via the `REANIMATE` ritual, which only se
 The model lives in `model/` at the project root; the deploy CLI pushes it to the project's `model/` directory (see `references/deployment.md`). Include:
 
 - the model file itself — `model.py`, the `.xlsx` workbook, the `.mdl`, etc.
-- the context file — named by **replacing the model file's extension with `.ctx2`**: `model.py` → `model.ctx2`, `ebike_market.xlsx` → `ebike_market.ctx2`. The platform probes, in order, `<basename>.cfg` (legacy), `<basename>.ctx` (v1), `<basename>.ctx2` (current) and uses the first match. Any other name — in particular the full filename with `.ctx2` appended, like `model.xlsx.ctx2` — is **never probed**, and the platform then runs on a default context **without any error**: no persistence, no guards, no language selection. A misnamed context file is indistinguishable at runtime from an absent one. (Verified against Epicenter 6.1.0 via the Encyclopedia: `ModelContextShepherd.constructPath`, deployed commit `9ab57bd`.) Contents by language:
+- the context file — named by **replacing the model file's extension with `.ctx2`**: `model.py` → `model.ctx2`, `ebike_market.xlsx` → `ebike_market.ctx2`. The platform probes, in order, `<basename>.cfg` (legacy), `<basename>.ctx` (v1), `<basename>.ctx2` (current) and uses the first match. Any other name — in particular the full filename with `.ctx2` appended, like `model.xlsx.ctx2` — is **never probed**, and the platform then runs on a default context **without any error**: no persistence, no guards, no language selection. A misnamed context file is indistinguishable at runtime from an absent one. Contents by language:
   - Python: `{"language": "python3"}`, plus optional `restorations` (snapshot variables restored on revive) and `protections.guards` (privilege rules on variables).
-  - Excel: `{"variables": {"<NamedRange>": {"save": true}, ...}}` — every named range the sim reads across steps (including `Step`/`Time` for stepped sims) needs `save: true` here, or reads come back empty with no error. Role-based access is also declared here (`protections.guards` with a role regex per variable group). The full field set (`variables`, `operations`, `events`, `restorations`, `protections`, `modelLanguage`, `mappedFiles`, and more) is `V2ModelContext` — verified against the same deployment.
+  - Excel: `{"variables": {"<NamedRange>": {"save": true}, ...}}` — every named range the sim reads across steps (including `Step`/`Time` for stepped sims) needs `save: true` here, or reads come back empty with no error. Role-based access is also declared here (`protections.guards` with a role regex per variable group). The full field set (`variables`, `operations`, `events`, `restorations`, `protections`, `modelLanguage`, `mappedFiles`, and more) is `V2ModelContext`.
 - `model/INTEGRATION.md` — the manifest
 - any supporting modules or data files (Python)
 

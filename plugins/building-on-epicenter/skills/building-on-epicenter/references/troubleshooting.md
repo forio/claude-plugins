@@ -169,4 +169,4 @@ Legacy models importing flat (`from team import setup_teams`) or loading files b
 
 Get the actual error text. `runAdapter.operation` rejects with a `Fault` carrying `status`, `message`, and `information.code`; for model-side failures the Python error comes through in `message`. Surface it rather than swallowing it.
 
-If the session has Epicenter API tooling available (an `epicenter-encyclopedia` skill or `epicenter_*` MCP tools), use it to check the real contract for the endpoint involved rather than guessing at shapes.
+Check the real contract for the endpoint involved with the Encyclopedia tools (`encyclopedia_services`, then `encyclopedia_operations`, then `encyclopedia_read`) rather than guessing at shapes, and read what the client actually sends with `library_grep` / `library_read`. Only if they're unavailable, fall back to the `epicenter-libs` types above.
