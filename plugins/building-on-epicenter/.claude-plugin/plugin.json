@@ -1,5 +1,6 @@
 {
   "name": "building-on-epicenter",
+  "version": "1.0.0",
   "description": "Playbook for building simulations and serious games on the Forio Epicenter platform, from model to deployed playtest.",
   "author": {
     "name": "Forio",
@@ -7,6 +8,7 @@
   },
   "repository": "https://github.com/forio/claude-plugins",
   "homepage": "https://forio.com/epicenter",
+  "privacyPolicyUrl": "https://forio.com/privacy-policy",
   "license": "SEE LICENSE IN LICENSE.md",
   "keywords": [
     "forio",
@@ -14,5 +16,6 @@
     "simulation",
     "serious-games",
     "multiplayer"
-  ]
+  ],
+  "mcpServers": "./.mcp.json"
 }

@@ -74,7 +74,7 @@ These are the platform-side switches a sim needs. They are set in the Epicenter 
 | Push channel enabled | Project | Every sim with real-time updates — effectively all of them. Off = pushes silently never arrive. | `channelEnabled` |
 | Channel on for new groups by default | Project | Set once so every new group gets channel access without per-group fixes. | `allowChannelGroupDefault` (else set `allowChannel` per group) |
 | Multiplayer enabled | Project | Any sim with worlds. | `multiPlayerEnabled` |
-| Allow access to all URLs by default | Project | Required for each new deployment (per team practice). The UI label doesn't map one-to-one onto a contract field — candidates are `accessType` (`public` / `private` / `authenticated`) and `structure.enforceFilePermissions` ("Restrict file downloads"); confirm which toggle it is on the settings screen once and note it here. | see note |
+| Allow access to all URLs by default | Project | Required for each new deployment. The UI label doesn't map one-to-one onto a contract field — it relates to `accessType` (`public` / `private` / `authenticated`) and `structure.enforceFilePermissions` ("Restrict file downloads"), so have the person turn it on from the project settings screen rather than setting fields by name. | see note |
 | Default persona (role `player`, min 0, max ≥ expected players) | Project → personae | Any world assignment — without one, `editAssignments` with the default objective silently assigns zero users. | — |
 | Group exists with facilitator + participant users, sized to the sim | Group | Before multi-user testing. | group members |
 | Admin (author) access to the project | Account | Before the first `npm run deploy` — a facilitator login can't deploy. | project `members`, role `author` |

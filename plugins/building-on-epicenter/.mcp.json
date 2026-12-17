@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "epicenter-developer-reference": {
+      "type": "http",
+      "url": "https://mcp.forio.com/mcp"
+    }
+  }
+}
